@@ -52,7 +52,7 @@ body.panel-open #stage{transform:scale(.94) translateX(-6%);filter:blur(6px) bri
 @keyframes blink{50%{opacity:.35}}
 
 /* Nodes */
-.node{position:absolute;left:0;top:0;width:164px;height:70px;background:var(--glass-strong);border:1px solid var(--border);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);margin:-35px 0 0 -82px;border-radius:22px;padding:12px 14px;
+.node{position:absolute;left:0;top:0;width:240px;height:70px;background:var(--glass-strong);border:1px solid var(--border);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);margin:-35px 0 0 -120px;border-radius:22px;padding:12px 14px;
   display:flex;align-items:center;gap:12px;cursor:pointer;color:var(--text);text-align:left;font:inherit;
   transition:transform .6s var(--spring),box-shadow .4s,background .4s,border-color .4s;
   opacity:0;transform:scale(.6);animation:nodeIn .9s var(--ease) both;
