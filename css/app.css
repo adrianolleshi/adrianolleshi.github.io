@@ -40,7 +40,7 @@ body.panel-open #stage{transform:scale(.94) translateX(-6%);filter:blur(6px) bri
   animation:spin 9s linear infinite;cursor:default;transition:transform .6s var(--spring)}
 .orb:hover{transform:scale(1.05)}
 @keyframes spin{to{transform:rotate(360deg)}}
-.orb-inner{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#111;animation:spin 9s linear infinite reverse}
+.orb-inner{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#111}
 .orb-inner img{width:100%;height:100%;object-fit:cover}
 .orb-halo{position:absolute;left:-150px;top:-150px;width:300px;height:300px;border-radius:50%;
   background:radial-gradient(circle,rgba(255,46,59,.35),transparent 65%);filter:blur(18px);animation:pulse 4s ease-in-out infinite;pointer-events:none}
