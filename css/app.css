@@ -205,7 +205,7 @@ body.panel-open #panel{transform:none;opacity:1}
   .node .txt b{font-size:12.5px}
   .node .txt small{font-size:10px;white-space:normal}
   .node.ready{animation:float 6s ease-in-out infinite}
-  #panel{top:auto;left:8px;right:8px;bottom:8px;width:auto;height:88vh;border-radius:26px;transform:translateY(105%)}
+  #panel{top:auto;left:8px;right:8px;bottom:8px;width:auto;height:86vh;height:86dvh;border-radius:26px;transform:translateY(105%)}
   body.panel-open #panel{transform:none}
   body.panel-open #stage{transform:scale(.9) translateY(-6%);filter:blur(4px) brightness(.6)}
   .g2,.g3{grid-template-columns:1fr}
@@ -266,7 +266,7 @@ body.panel-open #panel{transform:none;opacity:1}
 .pager-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
 .pager-bar .cnt{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.1em}
 
-@media (max-width:860px){.node .txt small{white-space:normal}.p-tabs{padding:10px 0 14px}.tab{height:34px;padding:0 13px;font-size:12px}.p-head{padding:18px 18px 12px}.p-body{padding:14px 18px 26px}}
+@media (max-width:860px){.node .txt small{white-space:normal}.p-tabs{padding:10px 0 14px}.tab{height:34px;padding:0 13px;font-size:12px}.p-head{padding:18px 18px 12px}.p-body{padding:14px 18px 72px}}
 .who .ini{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--accent);border:1px solid var(--border);background:var(--hover);flex:0 0 44px}
 .quote{gap:12px}
 .quote p + p{margin-top:0}
