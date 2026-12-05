@@ -214,6 +214,22 @@
     items.forEach(el => { const b = $('.xp-more', el); if (b) b.addEventListener('click', () => { const open = el.classList.toggle('open'); b.textContent = open ? '[-] collapse' : '[+] expand highlights'; b.setAttribute('aria-expanded', String(open)); }); });
   });
 
+  // Size the contact card to its full height so the panel scrolls to the end (no inner scrollbar).
+  const ccFrame = document.getElementById('contactCard');
+  const fitCard = () => {
+    try {
+      const doc = ccFrame && ccFrame.contentDocument;
+      const page = doc && doc.querySelector('.page');
+      if (page) ccFrame.style.height = Math.ceil(page.getBoundingClientRect().height) + 6 + 'px';
+    } catch (err) { /* cross-origin: the message fallback below still sizes it */ }
+  };
+  if (ccFrame) {
+    ccFrame.addEventListener('load', () => { fitCard(); setTimeout(fitCard, 300); setTimeout(fitCard, 1200); });
+    addEventListener('resize', fitCard);
+    const contactNode = nodes.find(n => n.dataset.key === 'contact');
+    if (contactNode) contactNode.addEventListener('click', () => { setTimeout(fitCard, 250); setTimeout(fitCard, 900); });
+    fitCard();
+  }
   // Contact card reports its height so the panel scrolls instead of the card.
   addEventListener('message', e => {
     const f = document.getElementById('contactCard');
