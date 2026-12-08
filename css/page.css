@@ -63,3 +63,6 @@ body.page{overflow-x:hidden;overflow-y:auto}
 #certs .cert:hover .logo img{transform:scale(1.05)}
 #certs .cert:hover .logo::after{opacity:1;transform:none}
 @media (max-width:560px){#certs .grid{grid-template-columns:1fr}}
+/* contact: no hover panel, no particle dots behind the card */
+.card-embed,.card-embed:hover{background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important;backdrop-filter:none!important}
+#contact{position:relative;z-index:3;background:var(--bg,#07080a)}
