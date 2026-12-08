@@ -102,12 +102,25 @@
 
   // ---------- Experience pager + expandable highlights ----------
   $$('.xp-pager').forEach(pg => {
-    const items = $$('.xp', pg); let idx = 0; const cnt = $('.cnt', pg);
-    const show = i => { idx = (i + items.length) % items.length; items.forEach((el, k) => el.hidden = k !== idx); cnt.textContent = (idx + 1) + ' / ' + items.length; };
-    show(0);
-    $('[data-prev]', pg).addEventListener('click', () => show(idx - 1));
-    $('[data-next]', pg).addEventListener('click', () => show(idx + 1));
-    items.forEach(el => { const b = $('.xp-more', el); if (b) b.addEventListener('click', () => { const open = el.classList.toggle('open'); b.textContent = open ? '[-] collapse' : '[+] expand highlights'; b.setAttribute('aria-expanded', String(open)); }); });
+    const list = $('.xp-list', pg), items = $$('.xp', pg), cnt = $('.cnt', pg);
+    items.forEach(el => { el.hidden = false; });
+    const cur = () => Math.max(0, Math.min(items.length - 1, Math.round(list.scrollLeft / list.clientWidth)));
+    const upd = () => { cnt.textContent = (cur() + 1) + ' / ' + items.length; };
+    const go = i => { i = Math.max(0, Math.min(items.length - 1, i)); list.scrollTo({ left: i * list.clientWidth, behavior: 'smooth' }); };
+    list.addEventListener('scroll', upd, { passive: true }); upd();
+    $('[data-prev]', pg).addEventListener('click', () => go(cur() === 0 ? items.length - 1 : cur() - 1));
+    $('[data-next]', pg).addEventListener('click', () => go(cur() === items.length - 1 ? 0 : cur() + 1));
+    // mouse drag / swipe
+    let down = false, sx = 0, sl = 0, moved = false;
+    list.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('button,a')) return; down = true; moved = false; sx = e.clientX; sl = list.scrollLeft; list.classList.add('drag'); });
+    window.addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) moved = true; list.scrollLeft = sl - dx; });
+    window.addEventListener('pointerup', () => { if (!down) return; down = false; list.classList.remove('drag'); go(cur()); });
+    list.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    // keyboard
+    list.tabIndex = 0;
+    list.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); } });
+    window.addEventListener('resize', () => list.scrollTo({ left: cur() * list.clientWidth }));
+    items.forEach(el => { const bt = $('.xp-more', el); if (bt) bt.addEventListener('click', () => { const open = el.classList.toggle('open'); bt.textContent = open ? '[-] collapse' : '[+] expand highlights'; bt.setAttribute('aria-expanded', String(open)); }); });
   });
 
   // ---------- Contact card: size iframe to its content ----------

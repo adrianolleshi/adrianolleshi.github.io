@@ -70,3 +70,11 @@ body.page{overflow-x:hidden;overflow-y:auto}
 .svc-list li{margin:3px 0}
 .svc-list li::marker{color:var(--accent)}
 .svc h4{font-size:16px}
+/* experience: horizontal swipe track, no gray card */
+.xp-pager .xp-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;gap:0;cursor:grab;outline:0}
+.xp-pager .xp-list::-webkit-scrollbar{display:none}
+.xp-pager .xp-list.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.xp-pager .xp{flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box;background:transparent!important;border:0!important;border-left:2px solid var(--accent)!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;transform:none!important;padding:2px 8px 4px 20px;animation:none}
+.xp-pager .xp:hover{background:transparent!important}
+.xp-pager .xp[hidden]{display:flex}
+.xp-pager .xp h4{font-size:17px}
