@@ -66,3 +66,7 @@ body.page{overflow-x:hidden;overflow-y:auto}
 /* contact: no hover panel, no particle dots behind the card */
 .card-embed,.card-embed:hover{background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important;backdrop-filter:none!important}
 #contact{position:relative;z-index:3;background:var(--bg,#07080a)}
+.svc-list{margin:10px 0 0;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.6}
+.svc-list li{margin:3px 0}
+.svc-list li::marker{color:var(--accent)}
+.svc h4{font-size:16px}
