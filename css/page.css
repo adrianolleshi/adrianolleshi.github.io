@@ -77,10 +77,8 @@ body.page{overflow-x:hidden;overflow-y:auto}
 .xp-pager .xp{flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box;background:transparent!important;border:0!important;border-left:2px solid var(--accent)!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;transform:none!important;padding:2px 8px 4px 20px;animation:none}
 .xp-pager .xp:hover{background:transparent!important}
 .xp-pager .xp[hidden]{display:flex}
-.xp-pager .xp h4{font-size:17px}
-.xp-pager .hl{font-size:14.5px;line-height:1.65;color:#eceef2}
-.xp-pager .hl li{margin-bottom:7px;padding-left:16px;overflow-wrap:anywhere}
+.xp-pager .xp h4{font-size:16px}
+.xp-pager .hl li{overflow-wrap:anywhere}
 .xp-pager .xp{min-width:0;padding-right:14px}
-.xp-pager .xp .org{color:#fff}
-.xp-pager .xp .period{color:#ff6b73}
-@media(max-width:560px){.xp-pager .hl{font-size:14px}}
+.xp-pager .xp-list{max-width:100%}
+.xp-pager{min-width:0;max-width:100%;overflow:hidden}
